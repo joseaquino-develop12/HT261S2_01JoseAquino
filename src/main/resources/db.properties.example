@@ -1,0 +1,4 @@
+# Copia este archivo como db.properties y completa tus credenciales (NO subas db.properties a Git)
+db.url=jdbc:mysql://TU-ENDPOINT-RDS:3306/TU_BASE?useSSL=false&serverTimezone=UTC
+db.user=TU_USUARIO
+db.password=TU_PASSWORD
