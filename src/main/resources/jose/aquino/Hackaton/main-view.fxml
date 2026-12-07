@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="jose.aquino.Hackaton.controller.MainController"
+            style="-fx-background-color: #f4f6f8;">
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+            <Label text="TechFix Solutions" style="-fx-text-fill: #2c3e50;">
+                <font><Font name="System Bold" size="28"/></font>
+            </Label>
+            <Label text="Sistema de Gestion de Reparaciones" style="-fx-text-fill: #34495e;">
+                <font><Font size="16"/></font>
+            </Label>
+            <Separator maxWidth="300"/>
+            <HBox alignment="CENTER" spacing="20">
+                <Button text="Gestionar Reparaciones" onAction="#onGestionarReparaciones"
+                        style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 12 20 12 20; -fx-background-radius: 6;"/>
+                <Button text="Generar Reporte (PDF)" onAction="#onGenerarReporte"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 12 20 12 20; -fx-background-radius: 6;"/>
+            </HBox>
+            <Button text="Salir" onAction="#onSalir"
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 8 18 8 18; -fx-background-radius: 6;"/>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="jose.aquino.Hackaton.controller.ReparacionController">
+    <top>
+        <Label text="Gestion de Reparaciones - TechFix" style="-fx-font-size: 18px; -fx-padding: 10;" BorderPane.alignment="CENTER"/>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Codigo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="DNI Cliente:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtDni" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Nombre Cliente:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreCliente" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Tipo Dispositivo:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cmbTipoDispositivo" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Marca:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Modelo:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtModelo" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Fecha Recepcion:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpFechaRecepcion" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Tecnico:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="cmbTecnico" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                <Label text="Problema:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtProblema" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Diagnostico:" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtDiagnostico" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <HBox spacing="15">
+                <Label text="Estado:"/>
+                <fx:define>
+                    <ToggleGroup fx:id="tgEstado"/>
+                </fx:define>
+                <RadioButton fx:id="rbRegistrado" text="Registrado" toggleGroup="$tgEstado" selected="true"/>
+                <RadioButton fx:id="rbProceso" text="En proceso" toggleGroup="$tgEstado"/>
+                <RadioButton fx:id="rbTerminado" text="Terminado" toggleGroup="$tgEstado"/>
+                <CheckBox fx:id="chkGarantia" text="Con garantia"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Button text="Nuevo" onAction="#onNuevo"/>
+                <Button text="Guardar" onAction="#onGuardar"/>
+                <Button text="Actualizar" onAction="#onActualizar"/>
+                <Button text="Eliminar (logico)" onAction="#onEliminar"/>
+            </HBox>
+
+            <TableView fx:id="tblReparaciones" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Codigo" prefWidth="100"/>
+                    <TableColumn fx:id="colDni" text="DNI" prefWidth="90"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="140"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="90"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="90"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
